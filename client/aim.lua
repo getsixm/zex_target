@@ -21,7 +21,8 @@ local EVERY = 100            -- milliseconds between two looks
 local STILL = 400            -- the camera does not move: between two rays. Each one costs the game 4 ms
 local aiming, ready = false, false
 local again = false          -- the key came back before the end of the last time
-local style = { accent = Config.Accent, lang = Config.Language }
+local server = GetConvar('zex_language', '')   -- zexframework: one language for all its scripts
+local style = { accent = Config.Accent, lang = server ~= '' and server or Config.Language }
 
 local function page(m) SendNUIMessage(m) end
 local function pressed(keys)
