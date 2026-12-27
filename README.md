@@ -2,7 +2,7 @@
 
 Hold a key (Alt), aim at a person, a vehicle, an object or a place, choose what to do. It needs no other resource, and works with any script.
 
-A resource for [ZexM](https://getzexm.com) servers. Version `1.1.0`, the one that comes with ZexM 0.4.5. It is public and you can modify it: see [the license](#license).
+A resource for [ZexM](https://getzexm.com) servers. Version `1.1.1`, the one that comes with ZexM 0.4.6. It is public and you can modify it: see [the license](#license). What changed: [CHANGELOG](CHANGELOG.md).
 
 > [!WARNING]
 > The ZEX resources are still in beta. Names and settings can change between two versions.

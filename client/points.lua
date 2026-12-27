@@ -1,8 +1,8 @@
 -- A small dot on each fixed place where the aiming key offers something: a place, an object of the street, a weapon on
 -- the ground. Never on a player, a passer-by, an animal or a vehicle. Here: which places. ZexM draws them, stuck to
 -- their place when the camera turns, and hides them behind a wall. Close enough to use it, the dot opens: the aiming key and
--- the first choice. ZexM opens one at a time, the closest. Without SixM.SetPoints: no dot, and nothing runs.
-local SetPoints = SixM.SetPoints
+-- the first choice. ZexM opens one at a time, the closest. Without ZexM.SetPoints: no dot, and nothing runs.
+local SetPoints = ZexM.SetPoints
 local MODE = Config.Points or 'always'                     -- an older config.lua does not have these three
 local DISTANCE = tonumber(Config.PointDistance) or 6.0
 local MOST = tonumber(Config.PointsMost) or 8
@@ -64,7 +64,7 @@ local function search(me, now)
       end
     end
   end
-  for _, o in ipairs(#models > 0 and SixM.GetNearbyObjects and SixM.GetNearbyObjects(DISTANCE + MARGIN, asked) or {}) do
+  for _, o in ipairs(#models > 0 and ZexM.GetNearbyObjects and ZexM.GetNearbyObjects(DISTANCE + MARGIN, asked) or {}) do
     if not o.coords then break end   -- an older ZexM does not say where they are
     for _, m in ipairs(models) do if m[2].what.models[o.hash] then add(m[1], m[2], o) end end
   end
@@ -128,7 +128,7 @@ local function strongOf(list, found)
 end
 
 -- The aiming key as the player chose it. The name must stay short: it is written in a round.
-local function aimKey() return SixM.GetKeyMapping and SixM.GetKeyMapping('+zex_target') or 'ALT' end
+local function aimKey() return ZexM.GetKeyMapping and ZexM.GetKeyMapping('+zex_target') or 'ALT' end
 
 local function show(list, found)
   local out, words, strong, key = {}, {}, strongOf(list, found), aimKey()

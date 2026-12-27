@@ -203,7 +203,7 @@ end
 
 function Choose(f)
   local c, t = f.choice, f.t
-  if t.type == 'vehicle' and SixM.GetVehicleNetworkId then t.network = SixM.GetVehicleNetworkId(t.entity) end
+  if t.type == 'vehicle' and ZexM.GetVehicleNetworkId then t.network = ZexM.GetVehicleNetworkId(t.entity) end
   if c.action then
     CreateThread(function() c.action(t) end)
   elseif c.event then TriggerEvent(c.event, t)

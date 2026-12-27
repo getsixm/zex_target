@@ -1,7 +1,7 @@
 -- The key is held: a dot in the middle of the screen, and the list of what can be done. At rest, nothing runs.
 -- While this runs, the game no longer shows its own prompts, nor does what they offered (tills, cameras, alarms), even with
 -- 6m_interactions_jeu 1. Doors and getting in a vehicle stay with the game. Given back by itself when this stops.
-if SixM and SixM.TakeInteractions then SixM.TakeInteractions(true) end
+if ZexM and ZexM.TakeInteractions then ZexM.TakeInteractions(true) end
 
 local NAME = '+zex_target'
 local UP, DOWN, TAKE = { 15, 172 }, { 14, 173 }, { 24, 38 }   -- wheel or arrows; left click or E
@@ -42,7 +42,7 @@ function Possible()
 end
 
 -- False: this ZexM cannot tell what the camera looks at. Only the places can be aimed at: not a player, a vehicle or an object.
-local function aimsAtEntities() return SixM.GetCameraTarget ~= nil end
+local function aimsAtEntities() return ZexM.GetCameraTarget ~= nil end
 exports('AimsAtEntities', aimsAtEntities)
 
 -- Where the camera looks.
@@ -52,7 +52,7 @@ local function view()
   return GetFinalRenderedCamCoord(), vector3(-math.sin(yaw) * math.cos(pitch), math.cos(yaw) * math.cos(pitch), math.sin(pitch))
 end
 
-local function hide(on) if SixM.SetKeyMappingHidden then SixM.SetKeyMappingHidden(NAME, on) end end
+local function hide(on) if ZexM.SetKeyMappingHidden then ZexM.SetKeyMappingHidden(NAME, on) end end
 
 local function free(f) return f and not f.choice.disabled and not f.choice.current end
 -- The next line that can be chosen, 0 if there is none.
@@ -99,7 +99,7 @@ local function aim()
       next = now + EVERY
       local eye, look = view()
       if not target or now - cast >= STILL or #(eye - from) > 0.05 or #(look - toward) > 0.01 then
-        target, cast, from, toward = aimsAtEntities() and SixM.GetCameraTarget(math.min(50.0, Reach() + 1.0)) or { type = 'none' }, now, eye, look
+        target, cast, from, toward = aimsAtEntities() and ZexM.GetCameraTarget(math.min(50.0, Reach() + 1.0)) or { type = 'none' }, now, eye, look
       end
       local was = name(found, at)
       found = Find(target, eye, look)

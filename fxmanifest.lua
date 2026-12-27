@@ -5,7 +5,7 @@ lua54 'yes'
 
 name 'zex_target'
 description 'Aim at a person, a vehicle, an object or a place, and choose what to do'
-version '1.1.0'
+version '1.1.1'
 
 client_scripts { 'config.lua', 'client/key_names.lua', 'client/choices.lua', 'client/aim.lua', 'client/points.lua' }
 
